@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Splitter | Divide PDFs & TXT</title>
+  <meta name="description" content="A powerful tool to evenly split your PDF and TXT documents directly in your browser.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- External Libraries -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="background-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="container glass-panel">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scissors"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" x2="8.12" y1="4" y2="15.88"/><line x1="14.47" x2="20" y1="14.48" y2="20"/><line x1="8.12" x2="12" y1="8.12" y2="12"/></svg>
+        <h1>DocSplit</h1>
+      </div>
+      <p>Upload a PDF or TXT file and split it into equal parts.</p>
+    </header>
+
+    <div class="upload-area" id="drop-zone">
+      <input type="file" id="file-input" accept=".pdf, .txt" hidden>
+      <div class="upload-content">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-cloud-upload"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
+        <p class="primary-text">Drag & drop your file here</p>
+        <p class="secondary-text">or <span class="highlight">browse</span> to choose</p>
+        <p class="file-info" id="file-info">Supported: PDF, TXT</p>
+      </div>
+    </div>
+
+    <div class="config-section disabled" id="config-section">
+      <div class="input-group">
+        <label for="split-count">Number of parts (X)</label>
+        <div class="number-input-wrapper">
+          <button type="button" class="btn-icon" id="btn-minus">-</button>
+          <input type="number" id="split-count" value="2" min="2" max="100">
+          <button type="button" class="btn-icon" id="btn-plus">+</button>
+        </div>
+      </div>
+
+      <button id="process-btn" class="primary-btn">
+        <span class="btn-text">Split Document</span>
+        <div class="loader" id="btn-loader"></div>
+      </button>
+      
+      <div class="status-message" id="status-message"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
